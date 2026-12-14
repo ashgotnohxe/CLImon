@@ -5,14 +5,7 @@ import java.util.Random;
 import model.Move;
 import model.Pokemon;
 
-/**
- * The rules of one fight between the player's monster and an enemy monster.
- * This class never prints menus or reads the keyboard: the screen code in
- * the ui package asks it to play a round and shows the result.
- * Owner: Person B.
- */
 public class Battle {
-    /** Pass this to playRound when every move is out of PP. */
     public static final int STRUGGLE = -1;
 
     private final Pokemon player, enemy;
@@ -23,7 +16,6 @@ public class Battle {
         this(player, enemy, new Random());
     }
 
-    /** A seeded Random makes a fight repeatable, which the checks use. */
     public Battle(Pokemon player, Pokemon enemy, Random random) {
         this.player = player;
         this.enemy = enemy;
@@ -34,12 +26,10 @@ public class Battle {
         return player.isFainted() || enemy.isFainted();
     }
 
-    /** Only meaningful once isOver() is true. */
     public boolean playerWon() {
         return enemy.isFainted();
     }
 
-    /** True when the player has no move with PP left. */
     public boolean needsFallback() {
         for (Move move : player.getMoves()) {
             if (move.getPp() > 0) {
@@ -49,10 +39,6 @@ public class Battle {
         return true;
     }
 
-    /**
-     * Plays one turn. choice is the index of the player's move (0, 1 or 2),
-     * or STRUGGLE when all moves are out of PP.
-     */
     public Round playRound(int choice) {
         if (isOver()) {
             throw new IllegalStateException("The battle is over.");
@@ -119,7 +105,6 @@ public class Battle {
         return new AttackResult(move.getType(), true);
     }
 
-    /** (power x attack / defense) / 5 + 2, then x type multiplier, then x random variation. */
     static int calculateDamage(int power, int attack, int defense,
                                double multiplier, double variation) {
         double base = power * (double) attack / defense / 5 + 2;

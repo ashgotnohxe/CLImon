@@ -1,9 +1,5 @@
 package battle;
 
-/**
- * What one attack did, in a form the screen can use for the animation.
- * Owner: Person B.
- */
 public class AttackResult {
     private final String moveType;
     private final boolean hit;

@@ -7,10 +7,8 @@ import java.util.HashSet;
 import model.Move;
 import model.Pokemon;
 
-/** Reads monsters.txt and builds Pokemon objects. Owner: Person A. */
 public class MonsterLoader {
 
-    /** Returns every valid monster in the file. Bad lines are reported and skipped. */
     public static ArrayList<Pokemon> loadAll(String path) {
         ArrayList<Pokemon> monsters = new ArrayList<>();
         HashSet<String> names = new HashSet<>();
@@ -62,8 +60,6 @@ public class MonsterLoader {
         }
     }
 
-    // name,type,hp,attack,defense,speed,move1,move2,move3
-    // each move is name:type:power:accuracy:pp
     private static Pokemon parse(String line) {
         String[] fields = line.split("\\s*,\\s*", -1);
         if (fields.length != 9) {

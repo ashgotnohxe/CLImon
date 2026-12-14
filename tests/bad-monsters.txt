@@ -1,0 +1,6 @@
+
+# a comment line
+Missing,Fire
+Broken,Fire,bad,50,50,50,A:Fire:40:90:10,B:Normal:40:90:10,C:Fire:40:90:10
+Good,Fire,60,50,50,50,A:Fire:40:90:10,B:Normal:40:90:10,C:Fire:50:80:5
+Good,Fire,60,50,50,50,A:Fire:40:90:10,B:Normal:40:90:10,C:Fire:50:80:5
